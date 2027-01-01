@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
-pragma solidity ^0.8.12;
+pragma solidity ^0.8.28;
 
 contract VerifySig {
   function verify(
@@ -8,15 +8,15 @@ contract VerifySig {
     bytes memory _sig
   ) external pure returns (bool) {
     bytes32 messageHash = getMessageHash(_message);
-    bytes32 ethSignedMessageHash = getEthSignedMEssageHash(messageHash);
-    recover(ethSignedMessageHash, _sig) == _signer;
+    bytes32 ethSignedMessageHash = getEthSignedMessageHash(messageHash);
+    return recover(ethSignedMessageHash, _sig) == _signer;
   }
 
   function getMessageHash(string memory _message) public pure returns (bytes32) {
     return keccak256(abi.encodePacked(_message));
   }
 
-  function getEthSignedMEssageHash(bytes32 _message) public pure returns (bytes32) {
+  function getEthSignedMessageHash(bytes32 _message) public pure returns (bytes32) {
     return keccak256(abi.encodePacked('\x19Ethereum Signed Message:\n32', _message));
   }
 

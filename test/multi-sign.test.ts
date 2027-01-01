@@ -1,16 +1,15 @@
 import { loadFixture } from '@nomicfoundation/hardhat-network-helpers';
-import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/signers';
+import { HardhatEthersSigner } from '@nomicfoundation/hardhat-ethers/signers';
 import { expect } from 'chai';
 import { ethers } from 'hardhat';
 import { MultiSignWallet, MultiSignWallet__factory } from '../typechain';
 
 describe('Multi Sign Wallet', function () {
   async function deployMultiSignWallet() {
-    const etherSigner = ethers.provider.getSigner();
     const [owner1, owner2, owner3, addr1, addr2] = await ethers.getSigners();
-    const multiSignWallet = await new MultiSignWallet__factory(etherSigner).deploy(
+    const multiSignWallet = await new MultiSignWallet__factory(owner1).deploy(
       [owner1.address, owner2.address, owner3.address],
-      2
+      2,
     );
     return { owner1, owner2, owner3, addr1, addr2, multiSignWallet };
   }
@@ -26,11 +25,11 @@ describe('Multi Sign Wallet', function () {
   });
 
   describe('Transaction', function () {
-    let owner1: SignerWithAddress;
-    let owner2: SignerWithAddress;
-    let owner3: SignerWithAddress;
-    let addr1: SignerWithAddress;
-    let addr2: SignerWithAddress;
+    let owner1: HardhatEthersSigner;
+    let owner2: HardhatEthersSigner;
+    let owner3: HardhatEthersSigner;
+    let addr1: HardhatEthersSigner;
+    let addr2: HardhatEthersSigner;
     let multiSignWallet: MultiSignWallet;
 
     before(async function () {
@@ -61,16 +60,16 @@ describe('Multi Sign Wallet', function () {
         .withArgs(owner1.address, 1);
     });
     it('Should reject transaction without enough confirmation', async function () {
-      await expect(multiSignWallet.connect(owner3).executeTransaction(0)).to.revertedWith(
-        'cannot execute tx'
+      await expect(multiSignWallet.connect(owner3).executeTransaction(0)).to.be.revertedWith(
+        'cannot execute tx',
       );
-      await expect(multiSignWallet.connect(owner2).executeTransaction(1)).to.revertedWith(
-        'cannot execute tx'
+      await expect(multiSignWallet.connect(owner2).executeTransaction(1)).to.be.revertedWith(
+        'cannot execute tx',
       );
     });
     it('Should execute transaction', async function () {
-      await expect(multiSignWallet.connect(owner1).confirmTransaction(0)).to.revertedWith(
-        'tx already confirmed'
+      await expect(multiSignWallet.connect(owner1).confirmTransaction(0)).to.be.revertedWith(
+        'tx already confirmed',
       );
       await expect(multiSignWallet.connect(owner2).confirmTransaction(0))
         .to.emit(multiSignWallet, 'ConfirmTransaction')
@@ -89,8 +88,8 @@ describe('Multi Sign Wallet', function () {
       await expect(multiSignWallet.connect(owner2).revokeConfirmation(1))
         .to.emit(multiSignWallet, 'RevokeConfirmation')
         .withArgs(owner2.address, 1);
-      await expect(multiSignWallet.connect(owner1).revokeConfirmation(0)).to.revertedWith(
-        'tx already executed'
+      await expect(multiSignWallet.connect(owner1).revokeConfirmation(0)).to.be.revertedWith(
+        'tx already executed',
       );
     });
   });

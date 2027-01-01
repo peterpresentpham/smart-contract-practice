@@ -2,13 +2,18 @@ import { loadFixture } from '@nomicfoundation/hardhat-network-helpers';
 import { expect } from 'chai';
 import { ethers } from 'hardhat';
 import { Guardian__factory } from '../../typechain';
-import { generateCalldata, generatePoseidonHash, generateProof, verifyProof } from './utils';
+import {
+  generateCalldata,
+  generatePoseidonHash,
+  generateProof,
+  hasCircuitArtifacts,
+  verifyProof,
+} from './utils';
 
-describe('Guradian', function () {
+describe('Guardian', function () {
   async function deployGuardian() {
-    const etherSigner = ethers.provider.getSigner();
     const [owner] = await ethers.getSigners();
-    const guardian = await new Guardian__factory(etherSigner).deploy();
+    const guardian = await new Guardian__factory(owner).deploy();
     return { guardian, owner };
   }
   describe('Interaction', function () {
@@ -31,6 +36,7 @@ describe('Guradian', function () {
       expect(_guardian3).to.be.eq(_hash3);
     });
     it('Should execute', async function () {
+      if (!hasCircuitArtifacts()) this.skip();
       const { guardian } = await loadFixture(deployGuardian);
       const _account1 = '0x9A85752B25Cb26a1E42f8E095588e4647859Bc36';
       const _account2 = '0xac7367fe5423f5134039b446D4B9dD9C06f57826';
@@ -56,7 +62,7 @@ describe('Guradian', function () {
       if (_verify) {
         const { pA, pB, pC, pubSignals } = await generateCalldata(
           _proof.proof,
-          _proof.publicSignals
+          _proof.publicSignals,
         );
         await guardian.verifyGuardian(pA, pB, pC, pubSignals);
         _counter = await guardian.counter();
@@ -69,7 +75,7 @@ describe('Guradian', function () {
       if (_verify) {
         const { pA, pB, pC, pubSignals } = await generateCalldata(
           _proof.proof,
-          _proof.publicSignals
+          _proof.publicSignals,
         );
         await guardian.verifyGuardian(pA, pB, pC, pubSignals);
         _counter = await guardian.counter();

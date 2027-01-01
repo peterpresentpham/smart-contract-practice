@@ -1,4 +1,4 @@
-import { ethers, network } from 'hardhat';
+import { ethers } from 'hardhat';
 
 async function main() {
   const address = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
@@ -12,15 +12,13 @@ async function main() {
   console.log('Account information');
   console.log('-------------------');
   console.log('Address :', address);
-  console.log('Balance :', ethers.utils.formatEther(balance), 'BNB');
+  console.log('Balance :', ethers.formatEther(balance), 'BNB');
   console.log('Nonce   :', nonce);
   console.log('Type    :', code === '0x' ? 'EOA (wallet)' : 'Contract');
   console.log('Code size:', code === '0x' ? 0 : (code.length - 2) / 2, 'bytes');
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((error: any) => {
-    console.error(error);
-    process.exit(1);
-  });
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

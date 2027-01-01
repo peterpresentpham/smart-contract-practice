@@ -1,8 +1,9 @@
 pragma circom 2.0.6;
+
 include "../node_modules/circomlib/circuits/poseidon.circom";
 include "../node_modules/circomlib/circuits/comparators.circom";
 
-template Guardians(){
+template Guardians() {
     signal input address;
     signal input hash;
     signal output out;

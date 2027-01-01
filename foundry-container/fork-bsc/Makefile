@@ -8,9 +8,10 @@ RESET = $(shell tput -Txterm sgr0)
 GRAY = $(shell tput -Txterm setaf 6)
 TARGET_MAX_CHAR_NUM = 20
 
-## Create fork bsc. | Run
+## Create fork bsc (needs BSC_RPC_URL). | Run
 fork:
-	anvil --fork-url https://aged-billowing-arm.bsc.quiknode.pro/1323400cda942127c2e242e6d93b3924e7273279 --fork-block-number 71740651 --chain-id 56
+	@test -n "$(BSC_RPC_URL)" || (echo 'BSC_RPC_URL is not set' && exit 1)
+	anvil --fork-url $(BSC_RPC_URL) --fork-block-number 71740651 --chain-id 56
 
 ## Script.
 scripts:
@@ -45,4 +46,3 @@ help:
 	} \
 	{ lastLine = $$0 }' $(MAKEFILE_LIST)
 	@echo ''
-

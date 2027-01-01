@@ -1,2 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 sudo apt update
-sudo apt install bc
+sudo apt install -y bc jq

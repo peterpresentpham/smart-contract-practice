@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0
-pragma solidity ^0.8.12;
+pragma solidity ^0.8.28;
 
-import './Verifier.sol';
+import {Verifier} from './Verifier.sol';
 
 contract Guardian is Verifier {
-  uint[] private guardians;
+  uint256[] private guardians;
   uint256 public counter;
   uint256 public threshold;
 
@@ -13,19 +13,19 @@ contract Guardian is Verifier {
     threshold = 2;
   }
 
-  function getGuardian(uint index) public view returns (uint) {
+  function getGuardian(uint256 index) public view returns (uint256) {
     return guardians[index];
   }
 
-  function addGuardian(uint _guradian) external {
-    guardians.push(_guradian);
+  function addGuardian(uint256 _guardian) external {
+    guardians.push(_guardian);
   }
 
   function verifyGuardian(
-    uint[2] calldata _pA,
-    uint[2][2] calldata _pB,
-    uint[2] calldata _pC,
-    uint[257] calldata _pubSignals
+    uint256[2] calldata _pA,
+    uint256[2][2] calldata _pB,
+    uint256[2] calldata _pC,
+    uint256[2] calldata _pubSignals
   ) external payable {
     bool isValid = verifyProof(_pA, _pB, _pC, _pubSignals);
     require(isValid, 'Proof is invalid');
@@ -34,6 +34,7 @@ contract Guardian is Verifier {
     for (uint256 i = 0; i < _len; i++) {
       if (_pubSignals[1] == guardians[i]) {
         isGuardian = true;
+        break;
       }
     }
     require(isGuardian, "Verifier isn't a guardian");

@@ -5,9 +5,8 @@ import { Coin__factory } from '../typechain';
 
 describe('Coin', function () {
   async function deployCoin() {
-    const etherSigner = ethers.provider.getSigner();
     const [owner, addr1, addr2] = await ethers.getSigners();
-    const coin = await new Coin__factory(etherSigner).deploy();
+    const coin = await new Coin__factory(owner).deploy();
     await coin.mint(owner.address, 1000);
     return { coin, owner, addr1, addr2 };
   }
@@ -28,12 +27,12 @@ describe('Coin', function () {
       await expect(coin.transfer(addr1.address, 50)).to.changeTokenBalances(
         coin,
         [owner, addr1],
-        [-50, 50]
+        [-50, 50],
       );
       await expect(coin.connect(addr1).transfer(addr2.address, 50)).to.changeTokenBalances(
         coin,
         [addr1, addr2],
-        [-50, 50]
+        [-50, 50],
       );
     });
     it('Should emit Transfer events', async function () {
@@ -41,7 +40,7 @@ describe('Coin', function () {
       await expect(coin.transfer(addr1.address, 50)).to.changeTokenBalances(
         coin,
         [owner, addr1],
-        [-50, 50]
+        [-50, 50],
       );
       await expect(coin.connect(addr1).transfer(addr2.address, 50))
         .to.emit(coin, 'Transfer')
