@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/bin/bash
 
 Green='\033[0;32m'
 NC='\033[0m'
@@ -10,8 +10,8 @@ printf "${Green}Step 2: Install sudo${NC}\n"
 apt -y install sudo
 sudo --version
 
-printf "${Green}Step 3: Re-udpate${NC}\n"
-sudo apt update && sudo apt upgrade
+printf "${Green}Step 3: Re-update${NC}\n"
+sudo apt -y update && sudo apt -y upgrade
 
 printf "${Green}Step 4: Install make${NC}\n"
 sudo apt-get -y install make
@@ -29,10 +29,9 @@ npm --version
 npm install -g yarn
 
 printf "${Green}Step 7: Install circom${NC}\n"
-curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh -s -- -y
 sudo apt -y install build-essential
-chmod +x $HOME/.cargo/env
-$HOME/.cargo/env
+source "$HOME/.cargo/env"
 git clone https://github.com/iden3/circom.git
 cd circom
 cargo build --release

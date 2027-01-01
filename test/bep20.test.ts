@@ -5,9 +5,8 @@ import { Bep20Token__factory } from '../typechain';
 
 describe('Bep20', function () {
   async function deploy() {
-    const etherSigner = ethers.provider.getSigner();
     const [owner, addr1, addr2] = await ethers.getSigners();
-    const token = await new Bep20Token__factory(etherSigner).deploy(1000);
+    const token = await new Bep20Token__factory(owner).deploy(1000);
     return { owner, addr1, addr2, token };
   }
 
@@ -36,12 +35,12 @@ describe('Bep20', function () {
       await expect(token.transfer(addr1.address, 50)).to.changeTokenBalances(
         token,
         [owner, addr1],
-        [-50, 50]
+        [-50, 50],
       );
       await expect(token.connect(addr1).transfer(addr2.address, 50)).to.changeTokenBalances(
         token,
         [addr1, addr2],
-        [-50, 50]
+        [-50, 50],
       );
     });
     it('Should emit Transfer events', async function () {
@@ -49,7 +48,7 @@ describe('Bep20', function () {
       await expect(token.transfer(addr1.address, 50)).to.changeTokenBalances(
         token,
         [owner, addr1],
-        [-50, 50]
+        [-50, 50],
       );
       await expect(token.connect(addr1).transfer(addr2.address, 50))
         .to.emit(token, 'Transfer')

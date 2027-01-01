@@ -1,54 +1,35 @@
 import '@nomicfoundation/hardhat-toolbox';
-import '@typechain/hardhat';
-import 'hardhat-gas-reporter';
-import 'hardhat-prettier';
 import { HardhatUserConfig } from 'hardhat/config';
-import 'solidity-coverage';
-import { DEPLOY_ACCOUNT } from './constants';
+import { BSC_RPC_URL, BSC_TESTNET_RPC_URL, DEPLOY_ACCOUNT, SEPOLIA_RPC_URL } from './constants';
+
+const accounts = DEPLOY_ACCOUNT ? [DEPLOY_ACCOUNT] : [];
 
 const config: HardhatUserConfig = {
-  solidity: '0.8.18',
+  solidity: {
+    version: '0.8.28',
+    settings: { evmVersion: 'shanghai' },
+  },
   typechain: {
     outDir: 'typechain',
-    target: 'ethers-v5',
+    target: 'ethers-v6',
   },
   gasReporter: {
     enabled: false,
   },
   defaultNetwork: 'hardhat',
   networks: {
-    bscTestnet: {
-      url: 'https://data-seed-prebsc-2-s2.binance.org:8545/',
-      chainId: 97,
-      accounts: DEPLOY_ACCOUNT ? [DEPLOY_ACCOUNT] : [],
-    },
-    sepolia: {
-      url: 'https://rpc.sepolia.org',
-      chainId: 11155111,
-      accounts: DEPLOY_ACCOUNT ? [DEPLOY_ACCOUNT] : [],
-    },
+    bscTestnet: { url: BSC_TESTNET_RPC_URL, chainId: 97, accounts },
+    sepolia: { url: SEPOLIA_RPC_URL, chainId: 11155111, accounts },
     hardhat: {
-      accounts: {
-        count: 9,
-      },
+      accounts: { count: 9 },
       hardfork: 'shanghai',
-      forking: {
-        url: 'https://tasia-flashy-uneccentrically.ngrok-free.dev',
-        // blockNumber: 71741279, // 71740332
-      },
+      // Only fork BSC when an RPC endpoint is configured, so tests run offline by default.
+      ...(BSC_RPC_URL ? { forking: { url: BSC_RPC_URL } } : {}),
       chains: {
-        56: {
-          hardforkHistory: {
-            shanghai: 0,
-          },
-        },
+        56: { hardforkHistory: { shanghai: 0 } },
       },
     },
   },
-  // gasReporter: {
-  //   enabled: true,
-  //   currency: 'BNB',
-  // },
 };
 
 export default config;

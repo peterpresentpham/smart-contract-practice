@@ -1,4 +1,4 @@
-PROJECT_NAME=circom
+PROJECT_NAME=aptos-move
 
 # colors
 GREEN = $(shell tput -Txterm setaf 2)

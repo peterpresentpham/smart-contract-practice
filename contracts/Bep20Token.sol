@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0
-pragma solidity ^0.8.12;
+pragma solidity ^0.8.28;
 
-import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
+import {ERC20} from '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 
 contract Bep20Token is ERC20 {
   address payable public owner;
@@ -18,16 +18,5 @@ contract Bep20Token is ERC20 {
   function mint(uint256 _mintAmount) public {
     require(msg.sender == owner, 'invalid user');
     _mint(owner, _mintAmount);
-  }
-
-  function transferFrom(
-    address from,
-    address to,
-    uint256 amount
-  ) public virtual override returns (bool) {
-    address spender = _msgSender();
-    _spendAllowance(from, spender, amount);
-    _transfer(from, to, amount);
-    return true;
   }
 }

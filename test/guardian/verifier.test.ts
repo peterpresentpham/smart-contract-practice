@@ -5,9 +5,8 @@ import { Verifier__factory } from '../../typechain';
 
 describe('Verifier', function () {
   async function deployVerifier() {
-    const etherSigner = ethers.provider.getSigner();
     const [owner] = await ethers.getSigners();
-    const verifier = await new Verifier__factory(etherSigner).deploy();
+    const verifier = await new Verifier__factory(owner).deploy();
     return { verifier, owner };
   }
   describe('Interaction', function () {
@@ -35,7 +34,7 @@ describe('Verifier', function () {
         [
           '0x0000000000000000000000000000000000000000000000000000000000000001',
           '0x1f37b6d5094b9a3370f4f3945562c9439ce417c702a16a8d534de17405ed182f',
-        ]
+        ],
       );
       expect(isVerify).to.equal(true);
     });

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 RPC="http://127.0.0.1:8545"
 
@@ -11,10 +12,10 @@ echo "Calculating..."
 
 # Call contract (output as JSON)
 RAW=$(cast call \
-  $HELPER \
-  "getTokenInfo(address)(address,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool)" \
-  $TOKEN \
-  --rpc-url $RPC \
+  "$HELPER" \
+  "getTokenInfo(address)(uint256,address,address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool)" \
+  "$TOKEN" \
+  --rpc-url "$RPC" \
   --json)
 
 # Parse fields
@@ -23,7 +24,7 @@ maxOffers=$(echo "$RAW" | jq -r '.[8]')
 funds=$(echo "$RAW" | jq -r '.[9]')
 maxFunds=$(echo "$RAW" | jq -r '.[10]')
 liquidityAdded=$(echo "$RAW" | jq -r '.[11]')
-quote=$(echo "$RAW" | jq -r '.[1]')
+quote=$(echo "$RAW" | jq -r '.[2]')
 
 # Convert to human-readable
 offers_h=$(echo "scale=4; $offers / $DECIMAL" | bc)

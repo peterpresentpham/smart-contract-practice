@@ -22,3 +22,12 @@ yarn-error.log
 CNAME
 /resources
 /.next
+/artifacts
+/cache
+/typechain
+/foundry-container/fork-bsc/lib
+/foundry-container/fork-bsc/out
+/foundry-container/fork-bsc/cache
+/circom/*_js
+/circom/circom
+/circom/*.json
